@@ -240,10 +240,6 @@
                 Participar Agora
             </button>
            
-            <button type="button" class="btn-base btn-azul" id="btn-premios">
-                Sair Agora
-            </button>
-
 
         </div>
     </form>
@@ -256,22 +252,7 @@
         Você não está mais participando!
     </div>
 
-    <div id="exit-modal">
-        <div class="modal-content">
-            <h2>Por que você não quer participar?</h2>
-            <form id="exit-reason-form">
-                <div class="radio-group">
-                    <label><input type="radio" name="reason" value="1" required> 1. O conteúdo parece muito chato</label>
-                    <label><input type="radio" name="reason" value="2"> 2. Não tenho interesse, só isso</label>
-                    <label><input type="radio" name="reason" value="3"> 3. Outro motivo (escreva abaixo)</label>
-                </div>
-                <textarea id="other-reason" placeholder="Detalhe sua razão aqui (opcional)"></textarea>
-                <div class="modal-buttons">
-                    <button type="submit" class="btn-confirmar">Confirmar Saída</button>
-                </div>
-            </form>
-        </div>
-    </div>
+
 
     <script>
         // Constantes para IDs dos elementos
@@ -573,13 +554,194 @@
         }
     </style>
 </head>
-<body>
 
-    <p class="centered-paragraph">
-        Os que não se cadastraram
-        <br>
-        tem uma segunda chance
-    </p>
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botão de Ação e Carregamento</title>
+    <style>
+        /* 0. CARREGAMENTO DA FONTE PERSONALIZADA */
+        @font-face {
+            font-family: 'Heavitas';
+            src: url('Heavitas.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* Variável de Cor */
+        :root {
+            --neon-blue: #00bfff; /* Ciano/Azul claro para o brilho */
+            --dark-background: #0b1a2b;
+        }
+
+        /* 1. CENTRALIZAÇÃO E LAYOUT GERAL */
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--dark-background);
+            font-family: 'Heavitas', Arial, sans-serif;
+            gap: 30px;
+        }
+        
+        /* 2. ESTILO DO BOTÃO NEON AZUL */
+        .neon-button {
+            text-decoration: none;
+            text-transform: uppercase;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--neon-blue);
+            background: transparent;
+            border: 3px solid var(--neon-blue);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 5px var(--neon-blue),
+                        0 0 10px var(--neon-blue);
+            text-shadow: 0 0 5px var(--neon-blue);
+            animation: pulse-border 2s infinite alternate;
+        }
+
+        .neon-button:hover {
+            color: var(--dark-background);
+            background: var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-blue),
+                        0 0 40px var(--neon-blue),
+                        0 0 60px var(--neon-blue),
+                        0 0 80px var(--neon-blue);
+            text-shadow: none;
+        }
+        
+        @keyframes pulse-border {
+            0% { border-color: var(--neon-blue); box-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue); }
+            100% { border-color: #4dc2ff; box-shadow: 0 0 10px #4dc2ff, 0 0 20px #4dc2ff; }
+        }
+
+        /* 3. ESTILOS DA NOTIFICAÇÃO (BARRA DE PROGRESSO) */
+        #notification-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #1c2b3e;
+            color: #ffffff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            z-index: 1000;
+            display: none; /* Começa oculto */
+            min-width: 300px;
+        }
+
+        .notification-message {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Barra de Progresso Container */
+        .progress-container {
+            width: 100%;
+            height: 25px;
+            background-color: #2c3e50;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        /* Barra de Progresso Real (Preenchimento) */
+        #progress-bar {
+            height: 100%;
+            width: 0; /* Começa em 0% */
+            background-color: var(--neon-blue);
+            transition: width 0.1s linear; /* Transição suave para o carregamento */
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        /* Texto da Porcentagem dentro da barra */
+        #progress-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <a href="#" class="neon-button" id="leave-button">
+        Deixar de Participar
+    </a>
+
+    <div id="notification-box">
+        <div class="notification-message">Saindo...</div>
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+            <div id="progress-text">0%</div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('leave-button').addEventListener('click', function(event) {
+            // Previne a ação padrão do link (que seria recarregar a página)
+            event.preventDefault();
+
+            const notificationBox = document.getElementById('notification-box');
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            const totalDuration = 20000; // 20 segundos em milissegundos
+            const intervalTime = 200; // Atualiza a barra a cada 200ms
+
+            // 1. Mostrar a notificação
+            notificationBox.style.display = 'block';
+
+            let startTime = Date.now();
+            
+            // 2. Função de Carregamento
+            const interval = setInterval(() => {
+                const elapsedTime = Date.now() - startTime;
+                
+                // Calcula a porcentagem de progresso
+                let progress = (elapsedTime / totalDuration) * 100;
+                
+                // Limita o progresso a 100%
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval); // Para o temporizador
+                    
+                    // Ação final após 20 segundos
+                    setTimeout(() => {
+                         notificationBox.style.display = 'none';
+                         alert("Você deixou de participar!"); // Alerta para feedback final
+                    }, 500); 
+                }
+
+                // Atualiza a barra e o texto
+                const percentage = Math.floor(progress);
+                progressBar.style.width = percentage + '%';
+                progressText.textContent = percentage + '%';
+
+            }, intervalTime);
+        });
+    </script>
+
+</body>
+</html>
+
